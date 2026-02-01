@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jolpona Achar | Bogura's Spicy Soul</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            /* Palette */
+            --primary-red: #D32F2F;      /* Spicy Red */
+            --accent-orange: #FF6F00;    /* Zesty Orange */
+            --mustard-yellow: #FBC02D;   /* Turmeric/Mustard */
+            --earth-green: #388E3C;      /* Fresh Chili Green */
+            --deep-brown: #212121;       /* Darker Grey/Black for modern sans look */
+            --cream-bg: #FFF8E1;         /* Off-white/Cream Background */
+            --white: #ffffff;
+            
+            /* Typography - ALL SANS SERIF */
+            --font-heading: 'Montserrat', sans-serif;
+            --font-body: 'Open Sans', sans-serif;
+            
+            /* Spacing & Effects */
+            --transition: all 0.3s ease;
+            --shadow-card: 0 5px 15px rgba(0,0,0,0.08);
+            --shadow-hover: 0 15px 30px rgba(211, 47, 47, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--cream-bg);
+            color: var(--deep-brown);
+            line-height: 1.6;
+            /* Very subtle texture */
+            background-image: radial-gradient(#d7ccc8 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        /* --- UTILITIES --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding { padding: 80px 0; }
+        
+        .text-center { text-align: center; }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 35px;
+            border-radius: 4px; /* Slightly sharper corners for modern look */
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            font-family: var(--font-heading);
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-red);
+            color: var(--white);
+            box-shadow: 0 4px 6px rgba(211, 47, 47, 0.3);
+        }
+
+        .btn-primary:hover {
+            background-color: #b71c1c;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(211, 47, 47, 0.4);
+        }
+
+        .btn-outline {
+            border-color: var(--primary-red);
+            color: var(--primary-red);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-red);
+            color: var(--white);
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            color: var(--deep-brown);
+            margin-bottom: 10px;
+            font-weight: 800; /* Extra bold for sans-serif */
+            text-transform: uppercase;
+        }
+
+        .section-subtitle {
+            color: var(--accent-orange);
+            font-family: var(--font-heading);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        /* --- HEADER & NAV --- */
+        header {
+            background: var(--white);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--primary-red);
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        .logo span { color: var(--mustard-yellow); }
+
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { 
+            font-weight: 600; 
+            font-size: 0.9rem; 
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .nav-links a:hover { color: var(--primary-red); }
+
+        .nav-icons { display: flex; gap: 20px; font-size: 1.2rem; color: #555; }
+        .cart-icon { position: relative; cursor: pointer; }
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--primary-red);
+            color: white;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 85vh;
+            /* Updated Hero Image */
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1597362925123-77861d3fbac7?q=80&w=1920&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            padding: 40px;
+            background: rgba(0, 0, 0, 0.4); /* Darker overlay for better text contrast */
+            backdrop-filter: blur(3px);
+            border-radius: 8px;
+        }
+
+        .hero h1 {
+            font-family: var(--font-heading);
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            line-height: 1.1;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            font-weight: 400;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- OUR STORY --- */
+        .story-section {
+            background-color: var(--white);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .story-img img {
+            border-radius: 8px;
+            box-shadow: 15px 15px 0 var(--mustard-yellow);
+        }
+
+        /* --- PRODUCT GRID --- */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+            transition: var(--transition);
+            position: relative;
+            border: 1px solid #f0f0f0;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--mustard-yellow);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--accent-orange);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            z-index: 2;
+            letter-spacing: 1px;
+        }
+
+        .product-img {
+            height: 280px;
+            overflow: hidden;
+            position: relative;
+            background-color: #f9f9f9;
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .product-card:hover .product-img img {
+            transform: scale(1.1);
+        }
+
+        /* Flavor Burst Overlay */
+        .flavor-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(211, 47, 47, 0.15);
+            opacity: 0;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .product-card:hover .flavor-overlay { opacity: 1; }
+
+        .product-info { padding: 25px 20px; }
+
+        .product-title {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .spicy-meter {
+            color: var(--primary-red);
+            margin-bottom: 12px;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .spicy-meter .empty { color: #e0e0e0; }
+        .spicy-label { 
+            font-size:0.75rem; 
+            color:#777; 
+            margin-left:8px; 
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .product-desc {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #f0f0f0;
+            padding-top: 15px;
+        }
+
+        .price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--deep-brown);
+            font-family: var(--font-heading);
+        }
+
+        .btn-sm {
+            padding: 8px 18px;
+            font-size: 0.75rem;
+        }
+
+        /* --- WHY CHOOSE US --- */
+        .features {
+            background-color: var(--mustard-yellow);
+            color: var(--deep-brown);
+        }
+
+        .feature-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        .feature-item {
+            text-align: center;
+            width: 220px;
+            background: rgba(255,255,255,0.2);
+            padding: 30px 20px;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+        
+        .feature-item:hover {
+            background: var(--white);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            color: var(--primary-red);
+            margin-bottom: 20px;
+        }
+        
+        .feature-item h3 {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        
+        .feature-item p { font-size: 0.9rem; }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #1a1a1a;
+            color: #e0e0e0;
+            padding-top: 70px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 50px;
+            padding-bottom: 50px;
+            border-bottom: 1px solid #333;
+        }
+
+        .footer-col h3 {
+            font-family: var(--font-heading);
+            margin-bottom: 25px;
+            color: var(--mustard-yellow);
+            text-transform: uppercase;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a { font-size: 0.9rem; color: #aaa; }
+        .footer-links a:hover { color: var(--mustard-yellow); padding-left: 5px; }
+
+        .payment-methods {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .pay-icon {
+            background: #333;
+            color: #fff;
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding: 25px 0;
+            font-size: 0.8rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links { display: none; } /* Simplified mobile menu */
+            .story-section { grid-template-columns: 1fr; gap: 30px; }
+            .story-img { margin-top: 20px; order: -1; }
+            .section-title { font-size: 2rem; }
+            .feature-grid { gap: 20px; }
+            .feature-item { width: 45%; }
+        }
+        
+        @media (max-width: 480px) {
+            .feature-item { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Jolpona <span>Achar</span></div>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#story">Our Story</a></li>
+                    <li><a href="#shop">Shop</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="nav-icons">
+                    <a href="#"><i class="fas fa-search"></i></a>
+                    <div class="cart-icon">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="cart-count">2</span>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>The Taste of Bogura's Heart</h1>
+            <p>Bold. Spicy. Unforgettable. Crafted with love, perfected with spice.</p>
+            <a href="#shop" class="btn btn-primary">Shop The Collection</a>
+        </div>
+    </section>
+
+    <section id="story" class="section-padding">
+        <div class="container">
+            <div class="story-section">
+                <div class="story-text">
+                    <span class="section-subtitle">Since 2015</span>
+                    <h2 class="section-title">Authentic Roots</h2>
+                    <p style="margin-bottom: 20px;">
+                        Jolpona Achar began in a small kitchen in Bogura, born from a grandmother's secret recipe. We believe that true flavor comes from patience—sun-drying our spices and hand-picking the freshest seasonal fruits.
+                    </p>
+                    <p>
+                        Every jar is a tribute to the vibrant culinary heritage of Bangladesh. No artificial preservatives, just love and pure mustard oil.
+                    </p>
+                    <br>
+                    <a href="#" class="btn btn-outline">Read Our Full Story</a>
+                </div>
+                <div class="story-img">
+                    <img src="https://images.unsplash.com/photo-1556910103-1c02745a30bf?q=80&w=1000&auto=format&fit=crop" alt="Making Achar">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="shop" class="section-padding" style="background-color: white;">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-subtitle">Best Sellers</span>
+                <h2 class="section-title">Bogura's Spicy Favorites</h2>
+                <p style="margin-bottom: 60px; color: #777;">Handcrafted in small batches for maximum flavor.</p>
+            </div>
+
+            <div class="products-grid">
+                
+                <div class="product-card">
+                    <div class="product-badge">Top Rated</div>
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1574484284002-952d92456975?q=80&w=800&auto=format&fit=crop" alt="Naga Achar">
+                        <div class="flavor-overlay">
+                            <i class="fas fa-fire fa-3x" style="color:white;"></i>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Fiery Naga Morich</h3>
+                        <div class="spicy-meter" title="Extreme Heat">
+                            <i class="fas fa-pepper-hot"></i>
+                            <i class="fas fa-pepper-hot"></i>
+                            <i class="fas fa-pepper-hot"></i>
+                            <i class="fas fa-pepper-hot"></i>
+                            <i class="fas fa-pepper-hot"></i>
+                            <span class="spicy-label">(Extreme)</span>
+                        </div>
+                        <p class="product-desc">Sun-dried Naga chilies in mustard oil. Not for the faint of heart.</p>
+                        <div class="price-row">
+                            <span class="price">BDT 350</span>
+                            <button class="btn btn-primary btn-sm">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1628102377484-9a8433390977?q=80&w=800&auto=format&fit=crop" alt="Mango Achar">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Classic Mango Kasundi</h3>
+                        <div class="spicy-meter" title="Medium Heat">
+                            <i class="fas fa-pepper-hot"></i>
+                            <i class="fas fa-pepper-hot"></i>
+                            <i class="fas fa-pepper-hot"></i>
+                            <i class="fas fa-pepper-hot empty"></i>
+                            <i class="fas fa-pepper-hot empty"></i>
+                            <span class="spicy-label">(Medium)</span>
+                        </div>
+                        <p class="product-desc">Raw green mangoes blended with mustard and traditional spices.</p>
+                        <div class="price-row">
+                            <span class="price">BDT 280</span>
+                            <button class="btn btn-primary btn-sm">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1601314992987-a2f267c4613c?q=80&w=800&auto=format&fit=crop" alt="Garlic Achar">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Royal Garlic Achar</h3>
+                        <div class="spicy-meter" title="Mild Heat">
+                            <i class="fas fa-pepper-hot"></i>
+                            <i class="fas fa-pepper-hot"></i>
+                            <i class="fas fa-pepper-hot empty"></i>
+                            <i class="fas fa-pepper-hot empty"></i>
+                            <i class="fas fa-pepper-hot empty"></i>
+                            <span class="spicy-label">(Mild)</span>
+                        </div>
+                        <p class="product-desc">Whole garlic cloves aged in honey and vinegar. Sweet & tangy.</p>
+                        <div class="price-row">
+                            <span class="price">BDT 420</span>
+                            <button class="btn btn-primary btn-sm">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1599180765975-2384729f2730?q=80&w=800&auto=format&fit=crop" alt="Mixed Achar">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Bogura Mixed Special</h3>
+                        <div class="spicy-meter" title="High Heat">
+                            <i class="fas fa-pepper-hot"></i>
+                            <i class="fas fa-pepper-hot"></i>
+                            <i class="fas fa-pepper-hot"></i>
+                            <i class="fas fa-pepper-hot"></i>
+                            <i class="fas fa-pepper-hot empty"></i>
+                            <span class="spicy-label">(Hot)</span>
+                        </div>
+                        <p class="product-desc">Carrot, olive, and mango mix. A burst of texture and flavor.</p>
+                        <div class="price-row">
+                            <span class="price">BDT 300</span>
+                            <button class="btn btn-primary btn-sm">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="text-center" style="margin-top: 60px;">
+                <a href="#" class="btn btn-outline">View All Products</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding features">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 50px;">
+                <h2 class="section-title">Why Choose Jolpona?</h2>
+                <p style="margin-top: 10px;">The authentic taste of Bangladesh.</p>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-mortar-pestle"></i></div>
+                    <h3>Handmade</h3>
+                    <p>Traditional methods, no machines.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-leaf"></i></div>
+                    <h3>Organic</h3>
+                    <p>Locally sourced from Bogura farms.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-truck-fast"></i></div>
+                    <h3>Fast Delivery</h3>
+                    <p>Doorstep delivery across Bangladesh.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-check-circle"></i></div>
+                    <h3>Hygienic</h3>
+                    <p>Prepared in sterilized conditions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo" style="margin-bottom: 20px;">Jolpona <span>Achar</span></div>
+                    <p style="font-size: 0.9rem; line-height: 1.6;">Bringing the authentic zest of Bogura to your dining table. Experience the tradition in every spoon.</p>
+                    <div style="margin-top: 20px;">
+                        <i class="fab fa-facebook fa-lg" style="margin-right: 15px; cursor: pointer;"></i>
+                        <i class="fab fa-instagram fa-lg" style="margin-right: 15px; cursor: pointer;"></i>
+                        <i class="fab fa-youtube fa-lg" style="cursor: pointer;"></i>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Shop Now</a></li>
+                        <li><a href="#">Blog & Recipes</a></li>
+                        <li><a href="#">Track Order</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-phone-alt"></i> +880 1712 345678</li>
+                        <li><i class="fas fa-envelope"></i> hello@jolpona.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Bogura Sadar, Bangladesh</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>We Accept</h3>
+                    <p style="font-size: 0.85rem; margin-bottom: 10px;">Secure payments via:</p>
+                    <div class="payment-methods">
+                        <div class="pay-icon">bKash</div>
+                        <div class="pay-icon">Nagad</div>
+                        <div class="pay-icon">VISA</div>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2024 Jolpona Achar. All rights reserved. | Crafted with Spice.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
